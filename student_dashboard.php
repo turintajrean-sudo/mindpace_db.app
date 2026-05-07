@@ -157,7 +157,7 @@ join study_group sg on gm.grp_id = sg.grp_id
 join activity_log al on u.user_id = al.user_id
 join study_session ss on al.log_id = ss.log_id
 where gm.grp_id in 
-(select grp_id from group_member where user_id = $user_id)
+ (select grp_id from group_member where user_id = $user_id)
 AND al.log_type = 'study' group by sg.group_name, u.username order by sg.group_name, group_hours desc limit 10
 ";
 $mvp_result = $conn->query($mvp_sql);
